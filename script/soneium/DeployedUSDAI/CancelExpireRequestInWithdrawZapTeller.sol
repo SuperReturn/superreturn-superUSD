@@ -35,46 +35,56 @@ contract USDAICancelExpireRequestInWithdrawZapTellerScript is Script, SoneiumAdd
         address signer = vm.addr(privateKey);
         console.log("signer:", signer);
 
-        address user = 0x1b4862F983AA573518B612f1bb1579F4b02796CB;
         ERC20 sSuperUSD = ERC20(withdrawZapTeller.sSuperUSD());
 
         (bytes32[] memory requestIds, ZapAtomicRequest[] memory requests) =
-            withdrawZapTeller.getZapExistingWithdrawRequestsByUser(user);
+            withdrawZapTeller.getExistingZapWithdrawRequests();
 
         console.log("Current block.timestamp:", block.timestamp);
-        console.log("requestIds length:", requestIds.length);
+        console.log("existing request count:", requestIds.length);
 
         uint256 expiredCount;
         for (uint256 i = 0; i < requests.length; i++) {
-            if (block.timestamp > requests[i].deadline) {
+            if (
+                block.timestamp > requests[i].deadline && requests[i].deadline > 1782288263
+                    && requests[i].offerAmount != 1
+            ) {
                 expiredCount++;
                 console.log("expired requestId:", vm.toString(requestIds[i]));
+                console.log("  sender:", requests[i].sender);
                 console.log("  deadline:", requests[i].deadline);
             }
         }
         console.log("expired count:", expiredCount);
 
         ZapAtomicRequest[] memory expiredRequests = new ZapAtomicRequest[](expiredCount);
+        address[] memory senders = new address[](expiredCount);
+        uint256[] memory balancesBefore = new uint256[](expiredCount);
         uint256 idx;
         for (uint256 i = 0; i < requests.length; i++) {
-            if (block.timestamp > requests[i].deadline) {
+            if (
+                block.timestamp > requests[i].deadline && requests[i].deadline > 1782288263
+                    && requests[i].offerAmount != 1
+            ) {
                 expiredRequests[idx] = requests[i];
+                senders[idx] = requests[i].sender;
+                balancesBefore[idx] = sSuperUSD.balanceOf(requests[i].sender);
+                console.log("sender sSuperUSD balance before:", senders[idx], balancesBefore[idx]);
                 unchecked {
                     ++idx;
                 }
             }
         }
 
-        uint256 balanceBefore = sSuperUSD.balanceOf(user);
-        console.log("user sSuperUSD balance before:", balanceBefore);
-
         vm.startBroadcast(privateKey);
         withdrawZapTeller.cancelZapAtomicRequestByAdmin(expiredRequests);
         vm.stopBroadcast();
 
-        uint256 balanceAfter = sSuperUSD.balanceOf(user);
-        console.log("user sSuperUSD balance after:", balanceAfter);
-        require(balanceAfter > balanceBefore, "user sSuperUSD balance not restored after cancel");
+        for (uint256 i = 0; i < expiredRequests.length; i++) {
+            uint256 balanceAfter = sSuperUSD.balanceOf(senders[i]);
+            console.log("sender sSuperUSD balance after:", senders[i], balanceAfter);
+            require(balanceAfter > balancesBefore[i], "sender sSuperUSD balance not restored after cancel");
+        }
         console.log("cancelZapAtomicRequestByAdmin done for", expiredCount, "expired requests");
     }
 }
