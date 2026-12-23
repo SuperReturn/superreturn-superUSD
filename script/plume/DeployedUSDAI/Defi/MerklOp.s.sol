@@ -57,13 +57,14 @@ contract MerklOp is Script, PlumeAddresses, MerkleTreeHelper, ContractNames {
         amount and proofs should be exactly same, otherwise it will revert
         */
         uint256[] memory amounts = new uint256[](1);
-        amounts[0] = 186880523690118177509342;
+        // Cumulative nOPAL entitlement from the Merkl API; keep paired with proofs below.
+        amounts[0] = 401982543;
 
         // 1. Create merkle tree leaves for allowed actions
         ManageLeaf[] memory leafs = new ManageLeaf[](128);
 
         address[] memory tokens = new address[](1);
-        tokens[0] = WPLUME;
+        tokens[0] = 0x119Dd7dAFf816f29D7eE47596ae5E4bdC4299165; // nOPAL (6 decimals)
 
         _addMerklLeafs(leafs, merklDistributor, tokens);
 
@@ -88,23 +89,23 @@ contract MerklOp is Script, PlumeAddresses, MerkleTreeHelper, ContractNames {
 
         bytes32[][] memory proofs = new bytes32[][](1);
         proofs[0] = new bytes32[](17);
-        proofs[0][0] = 0xc1c05ab67ead10580b5d807d32a87ba37b6df561ef281da8efd5247f6e17f798;
-        proofs[0][1] = 0xd0a3a7eb4ccebc3e4ceccf20e4b6301cb3bc2e9bfaea73f61df71561c2f101ec;
-        proofs[0][2] = 0x57b0ecef46cb936b684a9ad5bee02eb5648eb33a19473023ab4586d08cf13de8;
-        proofs[0][3] = 0x1f46ed7581f2491c3ab17e1bb044217a94cc030c5efad9784e252e27a1de7b76;
-        proofs[0][4] = 0x936f787ab66fc4e292f8e29990e2d32e5708a076be466db1def9927ba34ed21c;
-        proofs[0][5] = 0xd0cf685b568b392282cefddef8cc6fc7975f1e9eda8cb88ab8fa6fc9a8b3da54;
-        proofs[0][6] = 0xda2e5a80f8ef9cc69ad297daff13dc5af4db79dea0f2eddfec4ce03ed670ee80;
-        proofs[0][7] = 0x9b574ae12db7d43be99a90acee3ced984e26c80e5526e1ec42e05c433cbd41f4;
-        proofs[0][8] = 0x4dc21c433ff84a8d2a6e051ead82023d1c6f1a1f0e59f8446a845bb446295863;
-        proofs[0][9] = 0xd4a6a683864a7b3881a2c6f6989a8f60b4d9f7cb9a4940e1040fddf85979a618;
-        proofs[0][10] = 0x4c9c2a3da46a1d08d28044e9d0753486b89f01861709bba4f928249e449262e9;
-        proofs[0][11] = 0x26f563d28f91064d365f18562b9f91da1d71cdba103bcadad49702a29f06ebb2;
-        proofs[0][12] = 0xc81c1ff86f2390d3a91f27f9753aa371c37ac85cd7e7267468b3e3b3dc7b8083;
-        proofs[0][13] = 0x853551e3893d9e635a9fee91b435a29173760dd1642181e674acdeaae3150ffb;
-        proofs[0][14] = 0x88c4b65a740ba1b08b6165b3038187c0e3a0d75c6eac2d382712577542a2962d;
-        proofs[0][15] = 0x7495bc97da6416fcf5d1e85c7244ce244965a2b2f01c79a317934e73b61341cb;
-        proofs[0][16] = 0x02d7d74673492889a3000864f77fa40ce0ab99926b810a9a3f6887a58659fc0a;
+        proofs[0][0] = 0x242c2e7d5fe2e9ac9c747438c3fb64e0b889dee29df0a7da3f0e282a94a79ab8;
+        proofs[0][1] = 0x5afeaf12a763a2fe77aabe012c96f7bde33c5c0d8efb56123d2b31464fed6a4c;
+        proofs[0][2] = 0x69a983c91f026ce68e33c0ccf8f897a5a01a4369e0696ffaa431e5822a0ba5db;
+        proofs[0][3] = 0x530549c761f382a93f497830d320a5872ef188d517c0f8b66ee4c0a1dca9ef58;
+        proofs[0][4] = 0x2441c55e61ecd57ca6c917edce2ce5c521512928ba3dd15ced60637d9429973c;
+        proofs[0][5] = 0xcd8cf64bbb3026f2d1a155221b84790e856e55b21aa4a27ca5789d71b173d01c;
+        proofs[0][6] = 0x3621e5e35c650690a4d7c86ec1a7de5c049ed7375f9999d0b2910ab69c231957;
+        proofs[0][7] = 0xd4e2a529f2a612a6c74f7d03aa67f87e67a3f425a24d945f2dfe19dc8d435c90;
+        proofs[0][8] = 0xc391cf330600c3af011492ddcf1c9f53eac11d08f169bf20a732ae8de7e89665;
+        proofs[0][9] = 0xf9166ba9ec55d6edd9e82f27f212828e315b3c8fdad596312c76511ede30d459;
+        proofs[0][10] = 0x090ab345902eed97cbbc13d12280468dc8917b04ab88b67040cfe84068947295;
+        proofs[0][11] = 0xaaf57602b235df03ac67fd29c16fea74d23fea1f4490a013252967cff0440ca5;
+        proofs[0][12] = 0xd46f5d2c01136f7d644835faa124f4469fa684adcbd7bec08ccdbf9041ee36b1;
+        proofs[0][13] = 0x42f4eca0f8a118fe98a87aa2cce1c639825ef05d15d7b978adf87c918134452e;
+        proofs[0][14] = 0xaf9ea70fa86003e7672273d216e9e1a2edf755cba91045aaf8eea434244e0f8b;
+        proofs[0][15] = 0x1e93866c595b590693cd33b6cd62a12a6faaa97875295a27913c845c075668ba;
+        proofs[0][16] = 0x4749c1662cde93a50ee29ecf96ba0bc8744c34c7038782c1e05a31081ba81270;
 
         targetData[0] = abi.encodeWithSignature(
             "claim(address[],address[],uint256[],bytes32[][])",
@@ -131,6 +132,8 @@ contract MerklOp is Script, PlumeAddresses, MerkleTreeHelper, ContractNames {
         vm.stopBroadcast();
         vm.startBroadcast(vm.envUint("PLUME_STRATEGIST_MERKL"));
 
+        uint256 balanceBefore = ERC20(tokens[0]).balanceOf(address(vault));
+
         // 5. Execute the actions through the manager
         manager.manageVaultWithMerkleVerification(
             manageProofs,
@@ -139,6 +142,10 @@ contract MerklOp is Script, PlumeAddresses, MerkleTreeHelper, ContractNames {
             targetData,
             values
         );
+
+        uint256 claimedAmount = ERC20(tokens[0]).balanceOf(address(vault)) - balanceBefore;
+        require(claimedAmount > 0, "No nOPAL claimed");
+        console.log("nOPAL claimed (6 decimals):", claimedAmount);
 
         vm.stopBroadcast();
     }

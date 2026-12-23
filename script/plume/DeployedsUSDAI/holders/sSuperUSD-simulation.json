@@ -1,0 +1,95 @@
+{
+  "simulationOnly": true,
+  "broadcast": false,
+  "chainId": 98866,
+  "forkBlock": 102338040,
+  "admin": "0x8Ab8aEEf444AeE718A275a8325795FE90CF162c4",
+  "vault": "0x139450C2dCeF827C9A2a0Bb1CB5506260940c9fd",
+  "asset": "0x15f3Ee2F609FBAe0bC48E3a071D66DD917C682EB",
+  "rate": 1096057,
+  "holders": [
+    {
+      "holder": "0x3Ce020839bcA572d67fbf2029Aa0b7Bf43744122",
+      "sharesBurned": 1978451,
+      "superUSDPaid": 2168495
+    },
+    {
+      "holder": "0x8Ab8aEEf444AeE718A275a8325795FE90CF162c4",
+      "sharesBurned": 898000,
+      "superUSDPaid": 984259
+    },
+    {
+      "holder": "0xb42101B52290d269d403FA144767a416539E72bD",
+      "sharesBurned": 375476,
+      "superUSDPaid": 411543
+    },
+    {
+      "holder": "0x1379Ae65D2D3BeF54c8aFEeE3d03cf87b7A886dA",
+      "sharesBurned": 312243,
+      "superUSDPaid": 342236
+    },
+    {
+      "holder": "0x98B810e02ed033393b3D18E45DE81408080FB8D5",
+      "sharesBurned": 232107,
+      "superUSDPaid": 254402
+    },
+    {
+      "holder": "0x5F3EB068eE27D08D33011bEbb3CE1382365b62D2",
+      "sharesBurned": 100000,
+      "superUSDPaid": 109605
+    },
+    {
+      "holder": "0xB23AEDe3428059140FEa09f1Db8606C7462f2049",
+      "sharesBurned": 99933,
+      "superUSDPaid": 109532
+    },
+    {
+      "holder": "0x18Ffe0eF3ab518d59E29d672FDdEF0d0131578A0",
+      "sharesBurned": 98789,
+      "superUSDPaid": 108278
+    },
+    {
+      "holder": "0xF4406DD4AC7aC4b8a8F758bd395D792d4F0D4D38",
+      "sharesBurned": 97677,
+      "superUSDPaid": 107059
+    },
+    {
+      "holder": "0x5C2726b8EA16dDfaD8F89ff4D33ea0A280a39357",
+      "sharesBurned": 79015,
+      "superUSDPaid": 86604
+    },
+    {
+      "holder": "0x28d2e2759dCB5CFda1c868Fee714B194c25a8dCB",
+      "sharesBurned": 78448,
+      "superUSDPaid": 85983
+    },
+    {
+      "holder": "0xdc6778C5F8cC74b10aED11c48306D4Cfc5737FBD",
+      "sharesBurned": 9779,
+      "superUSDPaid": 10718
+    }
+  ],
+  "excludedHolders": [
+    "0x9aD2AfB77FD40705c3f55f5f2d8B5Ea8afb4BBDE",
+    "0x97D7846316efe4581a5A1ef3DE3E88814ba75e25",
+    "0xe9c3Ba9c7009A82D78E081543461C88D4E7bD1C3",
+    "0x37a25d6B8118434b7513FEd84cbfde106D196107"
+  ],
+  "totalSharesBurned": 4359918,
+  "totalSuperUSDPaid": 4778714,
+  "remainingShareSupply": 246371202,
+  "vaultSuperUSDBefore": 61668768,
+  "vaultSuperUSDAfter": 56890054,
+  "checksPassed": [
+    "admin exit permission",
+    "accountant vault and base",
+    "complete holders list matches totalSupply",
+    "underlying liquidity",
+    "each redeemed holder has zero shares and exact payout",
+    "excluded holders share and underlying balances unchanged",
+    "totalSupply and vault asset balance deltas"
+  ],
+  "command": "source .env\nFOUNDRY_EVM_VERSION=cancun forge script script/plume/DeployedsUSDAI/AdminWithdraw.s.sol:sUSDAIAdminWithdrawScript --skip test -vv",
+  "transactionSimulationBlock": 102338082,
+  "script": "script/plume/DeployedsUSDAI/AdminWithdraw.s.sol:sUSDAIAdminWithdrawScript"
+}

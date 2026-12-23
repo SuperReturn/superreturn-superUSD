@@ -205,30 +205,30 @@ contract Strategist1 is Script, PlumeAddresses, MerkleTreeHelper, ContractNames 
         // decodersAndSanitizers[1] = deployer.getAddress(UsdaiMorphoDecoderAndSanitizerName);
 
 // Base operation
-        // setAddress(true, plume, "rawDataDecoderAndSanitizer", deployer.getAddress(UsdaiBaseDecoderAndSanitizerName));
+        setAddress(true, plume, "rawDataDecoderAndSanitizer", deployer.getAddress(UsdaiBaseDecoderAndSanitizerName));
 
-        // // 2. Generate the merkle tree and get the root
-        // bytes32[][] memory manageTree = _generateMerkleTree(leafs);
+        // 2. Generate the merkle tree and get the root
+        bytes32[][] memory manageTree = _generateMerkleTree(leafs);
 
-        // // 3. Generate proofs for the actions you want to execute
-        // uint256 opsAmt = 2;
-        // ManageLeaf[] memory manageLeafs = new ManageLeaf[](opsAmt);
-        // manageLeafs[0] = leafs[9];
-        // manageLeafs[1] = leafs[10];
-        // // bytes32[][] memory manageProofs = _getProofsUsingTree(manageLeafs, manageTree);
+        // 3. Generate proofs for the actions you want to execute
+        uint256 opsAmt = 2;
+        ManageLeaf[] memory manageLeafs = new ManageLeaf[](opsAmt);
+        manageLeafs[0] = leafs[9];
+        manageLeafs[1] = leafs[10];
+        // bytes32[][] memory manageProofs = _getProofsUsingTree(manageLeafs, manageTree);
 
-        // // 4. Prepare the action data - both operations target USDC token
-        // address[] memory targets = new address[](opsAmt);
-        // targets[0] = getAddress(sourceChain, "PUSD"); // approve
-        // targets[1] = getAddress(sourceChain, "PUSD"); // transfer
+        // 4. Prepare the action data - both operations target USDC token
+        address[] memory targets = new address[](opsAmt);
+        targets[0] = getAddress(sourceChain, "PUSD"); // approve
+        targets[1] = getAddress(sourceChain, "PUSD"); // transfer
 
-        // bytes[] memory targetData = new bytes[](opsAmt);
-        // targetData[0] = abi.encodeWithSignature("approve(address,uint256)", 0x28d2e2759dCB5CFda1c868Fee714B194c25a8dCB, type(uint256).max);
-        // targetData[1] = abi.encodeWithSignature("transfer(address,uint256)", 0x62d9113BFf4414e7D3600FfB4d6255D29e5CFc42, 1e6);
+        bytes[] memory targetData = new bytes[](opsAmt);
+        targetData[0] = abi.encodeWithSignature("approve(address,uint256)", 0x28d2e2759dCB5CFda1c868Fee714B194c25a8dCB, type(uint256).max);
+        targetData[1] = abi.encodeWithSignature("transfer(address,uint256)", 0x62d9113BFf4414e7D3600FfB4d6255D29e5CFc42, 1e6);
 
-        // address[] memory decodersAndSanitizers = new address[](opsAmt);  
-        // decodersAndSanitizers[0] = deployer.getAddress(UsdaiBaseDecoderAndSanitizerName);
-        // decodersAndSanitizers[1] = deployer.getAddress(UsdaiBaseDecoderAndSanitizerName);
+        address[] memory decodersAndSanitizers = new address[](opsAmt);  
+        decodersAndSanitizers[0] = deployer.getAddress(UsdaiBaseDecoderAndSanitizerName);
+        decodersAndSanitizers[1] = deployer.getAddress(UsdaiBaseDecoderAndSanitizerName);
 
 
 

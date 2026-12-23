@@ -1,0 +1,17 @@
+{
+  "source": "https://explorer.plume.org/api/v2/tokens/0x15f3Ee2F609FBAe0bC48E3a071D66DD917C682EB/holders",
+  "holders": [
+    "0x7f09277B9A96d68fBF7b1Ae552E4F1c5C26F2Cb8",
+    "0xbf106996b98f59EbF82A2cc9660cF0E65Bc1a669",
+    "0x1DB629316B3fB6B026f9ebD5c379a72235a4d5E9",
+    "0x8Ab8aEEf444AeE718A275a8325795FE90CF162c4",
+    "0x139450C2dCeF827C9A2a0Bb1CB5506260940c9fd"
+  ],
+  "explorerBalances": [
+    "25372582",
+    "647532",
+    "129649",
+    "12055",
+    "4691"
+  ]
+}

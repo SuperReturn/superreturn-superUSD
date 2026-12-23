@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-//
+// source .env && forge script script/soneium/DeployedUSDAI/CancelExpireRequestInWithdrawZapTeller.sol:USDAICancelExpireRequestInWithdrawZapTellerScript --broadcast --skip test
 pragma solidity 0.8.21;
 
 import "forge-std/Script.sol";

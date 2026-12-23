@@ -32,7 +32,7 @@ contract SUSDAILayerZeroBridgeScript is Script, PlumeAddresses, ContractNames, M
 
     uint256 public sharesToBridge = 1e3;
     ERC20 internal constant NATIVE_ERC20 = ERC20(0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE);
-    uint256 public expectedFee = 200e18;
+    uint256 public expectedFee = 100e18;
     uint8 public constant MINTER_ROLE = 2;
     uint8 public constant BURNER_ROLE = 3;
 
